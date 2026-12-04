@@ -22,14 +22,16 @@
   </PropertyGroup>
 
   <PropertyGroup>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+
     <Product>Touhou Compat Tool</Product>
     <AssemblyTitle>Touhou Compat Tool</AssemblyTitle>
 
     <Company>Aetopia</Company>
     <Copyright>https://github.com/Aetopia</Copyright>
 
-    <AssemblyVersion>1.1.0.0</AssemblyVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
   </PropertyGroup>
 
   <ItemGroup>

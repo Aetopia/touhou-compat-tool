@@ -1,23 +1,29 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Interop;
 using System.Windows.Threading;
 using Touhou.Compat.Tool.Frontend.Dialogs.Metadata;
 using Touhou.Compat.Tool.Games;
+using Windows.Win32.Foundation;
+using Windows.Win32.UI.Shell;
+using static System.Runtime.InteropServices.Marshal;
 using static System.Windows.Forms.DialogResult;
+using static System.Windows.Window;
 using static Touhou.Compat.Tool.Games.Game;
+using static Windows.Win32.UI.Shell.FILEOPENDIALOGOPTIONS;
+using static Windows.Win32.UI.Shell.SIGDN;
 
 namespace Touhou.Compat.Tool.Frontend;
 
 sealed partial class MainView : Grid
 {
     const string Description = "Select where to search for Touhou games.";
-
-    readonly ItemsControl _items = new();
 
     readonly Button _search = new()
     {
@@ -43,17 +49,12 @@ sealed partial class MainView : Grid
         Margin = new(2, 0, 0, 0)
     };
 
-    readonly System.Windows.Forms.IWin32Window _window;
+    readonly ItemsControl _items = new();
+    readonly IFileDialog _dialog = (IFileDialog)new FileOpenDialog();
 
-    readonly System.Windows.Forms.FolderBrowserDialog _dialog = new()
+    internal MainView()
     {
-        Description = Description,
-        ShowNewFolderButton = false,
-    };
-
-    internal MainView(System.Windows.Forms.IWin32Window window)
-    {
-        _window = window;
+        _dialog.SetOptions(FOS_PICKFOLDERS | FOS_DONTADDTORECENT);
 
         _patches.Children.Add(_install);
         _patches.Children.Add(_uninstall);
@@ -107,8 +108,7 @@ sealed partial class MainView : Grid
 
     async void OnUninstall(object sender, object args)
     {
-        IsEnabled = false;
-        try
+        IsEnabled = false; try
         {
             if (UninstallDialog._.Show())
             {
@@ -121,8 +121,7 @@ sealed partial class MainView : Grid
 
     async void OnInstall(object sender, object args)
     {
-        IsEnabled = false;
-        try
+        IsEnabled = false; try
         {
             if (InstallDialog._.Show())
             {
@@ -135,23 +134,29 @@ sealed partial class MainView : Grid
 
     async void OnSearch(object sender, object args)
     {
-        IsEnabled = false;
-        try
+        IsEnabled = false; try
         {
-            if (_dialog.ShowDialog(_window) is OK)
+            string path;
+            WindowInteropHelper helper = new(GetWindow(this));
+
+            try { _dialog.Show(new(helper.EnsureHandle())); }
+            catch { return; }
+
+            unsafe
             {
-                _items.Items.Clear();
-                await SearchAsync(_dialog.SelectedPath, OnSearch);
+                PWSTR name = null;
+                _dialog.GetResult(out var item);
+
+                try
+                {
+                    item.GetDisplayName(SIGDN_FILESYSPATH, &name);
+                    path = new(name);
+                }
+                finally { FreeCoTaskMem((nint)name.Value); }
             }
-        }
-        finally
-        {
-            _dialog.Reset();
 
-            _dialog.Description = Description;
-            _dialog.ShowNewFolderButton = false;
-
-            IsEnabled = true;
+            await SearchAsync(path, OnSearch);
         }
+        finally { IsEnabled = true; }
     }
 }

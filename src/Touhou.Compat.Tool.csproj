@@ -30,7 +30,7 @@
     <Company>Aetopia</Company>
     <Copyright>https://github.com/Aetopia</Copyright>
 
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 

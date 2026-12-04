@@ -21,6 +21,6 @@ sealed class MainWindow : Window, System.Windows.Forms.IWin32Window
         WindowStyle = WindowStyle.SingleBorderWindow;
 
         SizeToContent = SizeToContent.WidthAndHeight;
-        Content = new MainView(this) { Width = 480, Height = 360 };
+        Content = new MainView() { Width = 480, Height = 360 };
     }
 }

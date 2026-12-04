@@ -1,5 +1,7 @@
+IFileDialog
 ShellExecute
 LoadLibraryEx
+FileOpenDialog
 ShellMessageBox
 GetFileAttributesEx
 IMAGE_DOS_HEADER

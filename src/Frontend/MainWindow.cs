@@ -3,14 +3,10 @@ using System.Windows.Interop;
 
 namespace Touhou.Compat.Tool.Frontend;
 
-sealed class MainWindow : Window, System.Windows.Forms.IWin32Window
+sealed class MainWindow : Window
 {
-    public nint Handle { get; }
-
     internal MainWindow()
     {
-        Handle = new WindowInteropHelper(this).EnsureHandle();
-
         Title = "Touhou Compat Tool";
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
 

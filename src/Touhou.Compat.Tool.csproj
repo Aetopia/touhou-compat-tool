@@ -1,11 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <UseWPF>true</UseWPF>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net48</TargetFramework>
-
-    <UseWPF>true</UseWPF>
-    <UseWindowsForms>true</UseWindowsForms>
 
     <PlatformTarget>x86</PlatformTarget>
     <ApplicationManifest>Resources\Application.manifest</ApplicationManifest>

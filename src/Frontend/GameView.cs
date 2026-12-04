@@ -3,9 +3,13 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Interop;
+using System.Windows.Navigation;
 using Touhou.Compat.Tool.Extensions;
 using Touhou.Compat.Tool.Games;
 using Touhou.Compat.Tool.Patches;
+using Windows.Win32.Foundation;
+using static System.Windows.Window;
 using static Windows.Win32.PInvoke;
 using static Windows.Win32.UI.WindowsAndMessaging.SHOW_WINDOW_CMD;
 
@@ -97,8 +101,11 @@ sealed class GameView : GroupBox
     {
         fixed (char* file = _game.Folder)
         {
-            var handle = ((MainWindow)Window.GetWindow(this)).Handle;
-            ShellExecute(new(handle), lpFile: file, nShowCmd: SW_SHOW);
+            var window = GetWindow(this);
+            WindowInteropHelper helper = new(window);
+
+            HWND hwnd = new(helper.EnsureHandle());
+            ShellExecute(hwnd, lpFile: file, nShowCmd: SW_SHOW);
         }
     }
 

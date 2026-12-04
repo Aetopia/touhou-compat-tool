@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -13,7 +12,6 @@ using Touhou.Compat.Tool.Games;
 using Windows.Win32.Foundation;
 using Windows.Win32.UI.Shell;
 using static System.Runtime.InteropServices.Marshal;
-using static System.Windows.Forms.DialogResult;
 using static System.Windows.Window;
 using static Touhou.Compat.Tool.Games.Game;
 using static Windows.Win32.UI.Shell.FILEOPENDIALOGOPTIONS;
@@ -23,8 +21,6 @@ namespace Touhou.Compat.Tool.Frontend;
 
 sealed partial class MainView : Grid
 {
-    const string Description = "Select where to search for Touhou games.";
-
     readonly Button _search = new()
     {
         Margin = new(4),
@@ -54,7 +50,7 @@ sealed partial class MainView : Grid
 
     internal MainView()
     {
-        _dialog.SetOptions(FOS_PICKFOLDERS | FOS_DONTADDTORECENT);
+        _dialog.SetOptions(FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_DONTADDTORECENT);
 
         _patches.Children.Add(_install);
         _patches.Children.Add(_uninstall);

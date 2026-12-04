@@ -137,21 +137,21 @@ sealed partial class MainView : Grid
         IsEnabled = false; try
         {
             string path;
-            WindowInteropHelper helper = new(GetWindow(this));
-
-            try { _dialog.Show(new(helper.EnsureHandle())); }
-            catch { return; }
 
             unsafe
             {
-                PWSTR name = null;
-                _dialog.GetResult(out var item);
-
-                try
+                PWSTR name = null; try
                 {
+                    var window = GetWindow(this);
+                    WindowInteropHelper helper = new(window);
+
+                    _dialog.Show(new(helper.EnsureHandle()));
+                    _dialog.GetResult(out var item);
+
                     item.GetDisplayName(SIGDN_FILESYSPATH, &name);
                     path = new(name);
                 }
+                catch { return; }
                 finally { FreeCoTaskMem((nint)name.Value); }
             }
 

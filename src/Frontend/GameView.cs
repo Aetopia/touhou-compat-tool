@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows;
@@ -18,7 +19,7 @@ namespace Touhou.Compat.Tool.Frontend;
 sealed class GameView : GroupBox
 {
     readonly Game _game;
-    readonly ItemsControl _items;
+    readonly IList _list;
 
     readonly ComboBox _patches = new()
     {
@@ -33,9 +34,9 @@ sealed class GameView : GroupBox
         Padding = new(6, 0, 6, 0)
     };
 
-    internal GameView(Game game, ItemsControl items)
+    internal GameView(Game game, IList list)
     {
-        (_game, _items) = (game, items);
+        (_game, _list) = (game, list);
 
         Margin = new(2);
         Header = $"{game.Info.Id}";
@@ -89,7 +90,7 @@ sealed class GameView : GroupBox
 
     void OnRemove(object sender, object args)
     {
-        _items.Items.Remove(this);
+        _list.Remove(this);
     }
 
     void OnOptions(object sender, object args)

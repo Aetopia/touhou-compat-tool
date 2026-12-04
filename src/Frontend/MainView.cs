@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -7,6 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Interop;
 using System.Windows.Threading;
+using Microsoft.Win32;
 using Touhou.Compat.Tool.Frontend.Dialogs.Metadata;
 using Touhou.Compat.Tool.Games;
 using Windows.Win32.Foundation;
@@ -35,21 +38,27 @@ sealed partial class MainView : Grid
 
     readonly Button _install = new()
     {
+        IsEnabled = false,
         Content = "Install",
         Margin = new(0, 0, 2, 0)
     };
 
     readonly Button _uninstall = new()
     {
+        IsEnabled = false,
         Content = "Uninstall",
         Margin = new(2, 0, 0, 0)
     };
 
-    readonly ItemsControl _items = new();
-    readonly IFileDialog _dialog = (IFileDialog)new FileOpenDialog();
+    readonly ItemsControl _items;
+    readonly IFileDialog _dialog;
 
     internal MainView()
     {
+        ObservableCollection<object> list = [];
+        _items = new() { ItemsSource = list };
+
+        _dialog = (IFileDialog)new FileOpenDialog();
         _dialog.SetOptions(FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_DONTADDTORECENT);
 
         _patches.Children.Add(_install);
@@ -82,11 +91,22 @@ sealed partial class MainView : Grid
         _search.Click += OnSearch;
         _install.Click += OnInstall;
         _uninstall.Click += OnUninstall;
+        list.CollectionChanged += OnChanged;
+    }
+
+    void OnChanged(object sender, object args)
+    {
+        var list = (IList)sender;
+        var enabled = list.Count > 0;
+
+        _install.IsEnabled = enabled;
+        _uninstall.IsEnabled = enabled;
     }
 
     void OnSearch(Game game) => Dispatcher.Invoke(() =>
     {
-        _items.Items.Add(new GameView(game, _items));
+        var list = (IList)_items.ItemsSource;
+        list.Add(new GameView(game, list));
     }, DispatcherPriority.Background);
 
     async Task ProcessAsync(Func<GameView, Task> callback)
@@ -151,6 +171,7 @@ sealed partial class MainView : Grid
                 finally { FreeCoTaskMem((nint)name.Value); }
             }
 
+            ((IList)_items.ItemsSource).Clear();
             await SearchAsync(path, OnSearch);
         }
         finally { IsEnabled = true; }

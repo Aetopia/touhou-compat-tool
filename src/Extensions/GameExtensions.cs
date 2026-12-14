@@ -10,23 +10,20 @@ static class GameExtensions
 {
     extension(Game @this)
     {
-        internal List<Patch> Patches
+        internal async Task<List<Patch>> PatchesAsync()
         {
-            get
-            {
-                List<Patch> patches = [];
+            var neopatch = Neopatch._.SupportsAsync(@this);
+            var olip = OpenInputLagPatch._.SupportsAsync(@this);
+            var thbp = TouhouBorderlessPatch._.SupportsAsync(@this);
 
-                if (Neopatch._.Supports(@this))
-                    patches.Add(Neopatch._);
+            List<Patch> patches = [];
+            await Task.WhenAll(neopatch, olip, thbp);
 
-                if (OpenInputLagPatch._.Supports(@this))
-                    patches.Add(OpenInputLagPatch._);
+            if (await neopatch) patches.Add(Neopatch._);
+            if (await olip) patches.Add(OpenInputLagPatch._);
+            if (await thbp) patches.Add(TouhouBorderlessPatch._);
 
-                if (TouhouBorderlessPatch._.Supports(@this))
-                    patches.Add(TouhouBorderlessPatch._);
-
-                return patches;
-            }
+            return patches;
         }
 
         internal async Task InstallAsync(Patch patch)

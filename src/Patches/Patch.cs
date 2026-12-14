@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
 using System.Threading.Tasks;
-using static System.IO.Path;
 using Touhou.Compat.Tool.Extensions;
 using Touhou.Compat.Tool.Games;
+using static System.IO.Path;
 
 namespace Touhou.Compat.Tool.Patches;
 
@@ -29,15 +29,15 @@ abstract class Patch
         Bytes = HttpClient.GetByteArrayAsync(Uri);
     }
 
-    internal Task<byte[]> Bytes { get; }
+    private protected Task<byte[]> Bytes { get; }
     private protected abstract string Uri { get; }
 
-    private protected abstract bool OnSupports(Game game);
     private protected abstract Task OnInstallAsync(Game game);
+    private protected abstract Task<bool> OnSupportsAsync(Game game);
 
     internal async Task InstallAsync(Game game)
     {
-        if (Supports(game))
+        if (await SupportsAsync(game))
             await OnInstallAsync(game);
     }
 
@@ -45,7 +45,7 @@ abstract class Patch
     {
         List<Task> tasks = [with(s_files.Count)];
 
-        foreach(var file in s_files)
+        foreach (var file in s_files)
         {
             var path = Combine(game.Folder, file);
             tasks.Add(File.TryDeleteAsync(path));
@@ -54,17 +54,17 @@ abstract class Patch
         return Task.WhenAll(tasks);
     }
 
-    internal bool Supports(Game game)
+    internal async Task<bool> SupportsAsync(Game game)
     {
-        return File.Exists(game.File) && OnSupports(game);
+        return File.Exists(game.File) && await OnSupportsAsync(game);
     }
 }
 
 abstract class Patch<TGames> : Patch where TGames : Games<TGames>, new()
 {
-    private protected override bool OnSupports(Game game)
+    private protected override Task<bool> OnSupportsAsync(Game game)
     {
-        return Games<TGames>._.Supports(game);
+        return Games<TGames>._.SupportsAsync(game);
     }
 }
 

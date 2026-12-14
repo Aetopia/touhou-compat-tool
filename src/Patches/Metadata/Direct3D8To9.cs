@@ -23,7 +23,7 @@ sealed class Direct3D8To9 : Patch<Direct3D8To9, Games.All>
         return File.WriteAllBytesAsync(path, Bytes);
     }
 
-    private protected unsafe override bool OnSupports(Game game)
+    private protected unsafe override async Task<bool> OnSupportsAsync(Game game)
     {
         fixed (char* file = game.File)
         {

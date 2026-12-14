@@ -23,7 +23,8 @@ sealed class GameView : GroupBox
 
     readonly ComboBox _patches = new()
     {
-        Margin = new(0, 0, 2, 0),
+        IsEnabled = false,
+        Margin = new(0, 0, 2, 0)
     };
 
     readonly Button _options = new()
@@ -81,11 +82,17 @@ sealed class GameView : GroupBox
         _options.ContextMenu.PlacementTarget = _options;
         _options.ContextMenu.Placement = PlacementMode.MousePoint;
 
-        _patches.ItemsSource = _game.Patches;
+        Content = grid;
+        Loaded += OnLoaded;
+    }
+
+    async void OnLoaded(object sender, object args)
+    {
+        Loaded -= OnLoaded;
+        _patches.ItemsSource = await _game.PatchesAsync();
+
         _patches.SelectedItem = _patches.Items[0];
         _patches.IsEnabled = _patches.Items.Count > 1;
-
-        Content = grid;
     }
 
     void OnRemove(object sender, object args)

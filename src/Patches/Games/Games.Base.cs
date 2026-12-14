@@ -1,5 +1,6 @@
 using System;
 using System.Reflection;
+using System.Threading.Tasks;
 using Touhou.Compat.Tool.Games;
 using static System.Reflection.Assembly;
 
@@ -7,15 +8,15 @@ namespace Touhou.Compat.Tool.Patches;
 
 partial class Games
 {
-    internal sealed class Neopatch : Games<Neopatch>.Disk;
-    internal sealed class OpenInputLagPatch : Games<OpenInputLagPatch>.Disk;
+    internal sealed class Neopatch : Games<Neopatch>.Network;
+    internal sealed class OpenInputLagPatch : Games<OpenInputLagPatch>.Network;
 }
 
 partial class Games
 {
     internal sealed class All : Games<All>
     {
-        internal override bool Supports(Game game) => true;
+        internal override async Task<bool> SupportsAsync(Game game) => true;
     }
 }
 
@@ -23,7 +24,7 @@ abstract partial class Games
 {
     private protected Games() { }
 
-    internal abstract bool Supports(Game game);
+    internal abstract Task<bool> SupportsAsync(Game game);
 
     static Games() => Assembly = GetExecutingAssembly();
 

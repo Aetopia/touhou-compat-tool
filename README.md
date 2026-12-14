@@ -13,7 +13,8 @@ This tool attempts to streamline & simplify using compatibility patches.
 ## Patches
 
 > [!NOTE]
-> All patches mentioned here are compatible with [thcrap](https://github.com/thpatch/thcrap).
+> - All patches mentioned here are compatible with [thcrap](https://github.com/thpatch/thcrap).
+> - This tool fetches game support metadata for the patches from [here](https://github.com/Aetopia/touhou-compat-tool/metadata).
 
 > [!IMPORTANT]
 > - When using thbp or oilp, [d3d8to9](https://github.com/crosire/d3d8to9/releases/latest/download/d3d8.dll) will be implicitly installed.

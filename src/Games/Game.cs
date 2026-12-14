@@ -33,10 +33,12 @@ sealed class Game
                 WIN32_FILE_ATTRIBUTE_DATA data = new();
                 fixed (char* ptr = file) GetFileAttributesEx(ptr, 0, &data);
 
-                if (!sizes.ContainsKey(data.nFileSizeHigh << 32 | data.nFileSizeLow))
+                if (!sizes.ContainsKey(data.nFileSizeLow))
                     return;
 
-                if (!hashes.TryGetValue(sha256.Value.ComputeHash(file), out var info))
+                var hash = sha256.Value.ComputeHash(file);
+
+                if (!hashes.TryGetValue(hash, out var info))
                     return;
 
                 callback(new(file, info));

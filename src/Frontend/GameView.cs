@@ -89,9 +89,10 @@ sealed class GameView : GroupBox
     async void OnLoaded(object sender, object args)
     {
         Loaded -= OnLoaded;
-        _patches.ItemsSource = await _game.PatchesAsync();
 
+        _patches.ItemsSource = await _game.PatchesAsync();
         _patches.SelectedItem = _patches.Items[0];
+        
         _patches.IsEnabled = _patches.Items.Count > 1;
     }
 

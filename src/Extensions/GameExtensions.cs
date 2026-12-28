@@ -10,7 +10,7 @@ static class GameExtensions
 {
     extension(Game @this)
     {
-        internal async Task<List<Patch>> PatchesAsync()
+        internal async Task<List<Patch>> GetAsync()
         {
             var neopatch = Neopatch._.SupportsAsync(@this);
             var olip = OpenInputLagPatch._.SupportsAsync(@this);

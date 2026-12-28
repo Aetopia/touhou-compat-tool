@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Net.Http;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Touhou.Compat.Tool.Extensions;
@@ -12,7 +11,7 @@ abstract partial class Games<TSelf>
 {
     internal abstract partial class Network : Games<TSelf>
     {
-        const string Uri = "https://cdn.jsdelivr.net/gh/Aetopia/touhou-compat-tool-metadata@latest/v1/{0}.json";
+        const string Uri = "https://raw.githubusercontent.com/Aetopia/touhou-compat-tool-metadata/refs/heads/main/v1/{0}.json";
 
         static readonly Task<Metadata> s_task = Task.Run(async () =>
         {
@@ -23,12 +22,15 @@ abstract partial class Games<TSelf>
 
         internal override async Task<bool> SupportsAsync(Game game)
         {
-            if (!game.Info.IsRecommended || !game.Info.IsOriginal)
+            if (!game.Info.IsRecommended)
+                return false;
+
+            if (!game.Info.IsOriginal)
                 return false;
 
             var (types, games) = await s_task;
 
-            if (game.Info.IsSteam != types["steam"])
+            if (game.Info.IsSteam && !types["steam"])
                 return false;
 
             if (games.TryGetValue(game.Info.Id, out var version))

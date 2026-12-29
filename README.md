@@ -7,41 +7,45 @@ This tool attempts to streamline & simplify using compatibility patches.
 - Additionally allowing older titles to run on modern hardware with ease.
 
 <div align='center'>
-<img width="482" height="383" src="https://github.com/user-attachments/assets/40fc5bdb-e56c-4f21-842c-bf2adde10925" />
+  <img width="482" height="383" src="https://github.com/user-attachments/assets/40fc5bdb-e56c-4f21-842c-bf2adde10925" />
 </div>
 
 ## Patches
-
 > [!NOTE]
 > - All patches mentioned here are compatible with [thcrap](https://github.com/thpatch/thcrap).
 > - This tool fetches game support metadata for the patches from [here](https://github.com/Aetopia/touhou-compat-tool/metadata).
 
 > [!IMPORTANT]
-> - When using thbp or oilp, [d3d8to9](https://github.com/crosire/d3d8to9/releases/latest/download/d3d8.dll) will be implicitly installed.
->   - For thbp, it is required for functioning with D3D8 titles.
->   - For oilp, this is an optional component but recommended.
+> When using THBP or OILP, [d3d8to9](https://github.com/crosire/d3d8to9) will be implicitly installed.
+> - For THBP, it is required for functioning with D3D8 titles.
+> - For OILP, this is an optional component but recommended.
 
 ### [neopatch](https://github.com/astral4/neopatch)
-A alternative to vpatch & OpenInputLagPatch that is being actively developed.
+A mod for end-to-end latency reductions, optimizations and other fixes.
 - Leverages modern operating system features.
-- Backports various features from vpatch & oilp. 
+- Backports various features from vpatch & OILP.
 
-### [OpenInputLagPatch (oilp)](https://github.com/khang06/OpenInputLagPatch)
+### [OpenInputLagPatch (OILP)](https://github.com/khang06/OpenInputLagPatch)
+> [!IMPORTANT]
+> This patch is deprecated & superseded by neopatch.
 
 >[!NOTE]
-> - Download links may be found [here](https://maribelhearn.com/tools#oilp).
+> - Download links may be found [here](https://maribelhearn.com/tools#OILP).
 
 > [!CAUTION]
-> - The tool installs oilp as `dinput8.dll`.
+> - The tool installs OILP as `dinput8.dll`.
 
 An alternative to vpatch which aims to reduce latency & fix framerate issues.
 - Aims to be a drop in replacement for vpatch itself.
 - Doesn't provide any windowing features like vpatch.
 
-### [Touhou Borderless Patch (thbp)](https://github.com/Aetopia/touhou-borderless-patch)
+### [Touhou Borderless Patch (THBP)](https://github.com/Aetopia/touhou-borderless-patch)
+> [!IMPORTANT]
+> This patch is primitive & superseded by neopatch.
+
 Provides proper borderless fullscreen & resizable window support.
 - Attempts to address certain quirks with the games' engine.
-- Isn't meant to be a replacement for vpatch, oilp or neopatch.
+- Isn't meant to be a replacement for vpatch, OILP or neopatch.
 
 ## Usage
 
@@ -63,14 +67,6 @@ This is done via various checks:
 - Check if the game was sourced from a disk or Steam.
 - Check if the game has been updated to its latest version.
 
-> [!IMPORTANT]
-> - vpatch, oilp & neopatch are tied to the disk version of the games.
->    - Steam applies DRM which makes these patches incompatible.
-> - thbp is tied the engine itself hence making it "universal".
->   - For the tool, thbp exists as a fallback for all games.
-
-The tool by default will prioritize patches as follows neopatch → oilp → thbp.
-
 #### Customization
 Once a game has been resolved & detected, you may customize it.
 
@@ -90,4 +86,4 @@ Click on <kbd>...</kbd> for options such as:
 
 ## Credits
 - [thpatch](https://github.com/thpatch) for providing [game executable metadata & information](https://mirrors.thpatch.net/nmlgc/base_tsa/versions.js).
-- [https://maribelhearn.com](https://maribelhearn.com) for providing compiled binaries of oilp.
+- [https://maribelhearn.com](https://maribelhearn.com) for providing compiled binaries of OILP.

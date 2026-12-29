@@ -3,6 +3,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Threading.Tasks;
 using Touhou.Compat.Tool.Games;
+using static System.IO.Compression.ZipArchiveMode;
 using static System.IO.Path;
 
 namespace Touhou.Compat.Tool.Patches.Metadata;
@@ -18,7 +19,7 @@ sealed class OpenInputLagPatch : Patch<OpenInputLagPatch, Games.OpenInputLagPatc
     public OpenInputLagPatch() => _task = Task.Run(async () =>
     {
         MemoryStream stream = new(await Bytes, false);
-        return new ZipArchive(stream, ZipArchiveMode.Read).Entries;
+        return new ZipArchive(stream, Read).Entries;
     });
 
     private protected override async Task OnInstallAsync(Game game)
